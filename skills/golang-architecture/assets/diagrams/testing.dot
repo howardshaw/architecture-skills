@@ -1,0 +1,16 @@
+digraph G {
+    graph [bgcolor="#ffffff", fontname="DejaVu Sans", fontsize=18, fontcolor="#0f172a", labelloc=t, labeljust=l, pad=0.25, nodesep=0.38, ranksep=0.42, splines=polyline];
+    node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, fontcolor="#0f172a", color="#94a3b8", fillcolor="#f1f5f9", margin="0.19,0.12", penwidth=1.2];
+    edge [fontname="DejaVu Sans", fontsize=9, color="#64748b", fontcolor="#475569", arrowsize=0.7];
+label="GO  /  TEST STRATEGY AND QUALITY GATES"; rankdir=TB;
+    unit [label="UNIT\ntesting · table-driven · fake ports\nDomain + application behavior",fillcolor="#ccfbf1",color="#0d9488",width=4.8];
+    integration [label="INTEGRATION + CONTRACT\nTestcontainers-Go · PostgreSQL / Redis\nTransactions · adapters · migrations",fillcolor="#dbeafe",color="#3b82f6",width=4.2];
+    e2e [label="E2E\nCritical public journeys\nSuccess + failure + authorization",fillcolor="#e0e7ff",color="#818cf8",width=3.5];
+    special [label="RISK-BASED TESTS\nConcurrency · regression · fuzz/property\nSecurity · performance · recovery",fillcolor="#fef3c7",color="#d97706"];
+    ci [label="EXAMPLE CI CHECKS\ngofmt · vet · golangci-lint · race · govulncheck\nArchitecture rules · coverage · relevant test suites",fillcolor="#e2e8f0"];
+    report [label="Evidence\nActual results · coverage scope · skipped checks",fillcolor="#f8fafc"];
+    e2e->integration [style=invis]; integration->unit [style=invis];
+    unit->ci; integration->ci [style=dashed]; e2e->ci [style=dashed]; special->ci;
+    {rank=same;integration;special;}
+    ci->report;
+    }

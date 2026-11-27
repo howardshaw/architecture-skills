@@ -1,0 +1,17 @@
+digraph G {
+  graph [rankdir=TB, bgcolor="white", fontname="Helvetica", fontsize=19, labelloc=t, label="Rust | Compile-time dependency direction", pad=0.25, nodesep=0.35, ranksep=0.45];
+  node [shape=box, style="rounded,filled", color="#64748B", fontname="Helvetica", fontsize=12, margin="0.15,0.09", fontcolor="#172B4D"];
+  edge [color="#64748B", fontname="Helvetica", fontsize=10, arrowsize=0.7];
+  boot [label="Composition root\nmain / Cargo binary", fillcolor="#E3EAF3"];
+  http [label="Inbound adapter\nAxum / CLI", fillcolor="#E3EAF3"];
+  app [label="Application\nUse cases + ports", fillcolor="#DBEAFE"];
+  dom [label="Domain\nNewtypes, enums, invariants", fillcolor="#D1FAE5"];
+  db [label="Outbound adapter\nSQLx / SDK", fillcolor="#FEF3C7"];
+  boot -> http [label="wires"];
+  boot -> db [label="wires"];
+  boot -> app [label="wires"];
+  http -> app [label="imports"];
+  db -> app [label="implements port"];
+  app -> dom [label="imports"];
+  db -> dom [label="maps"];
+}

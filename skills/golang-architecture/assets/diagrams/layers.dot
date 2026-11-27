@@ -1,0 +1,22 @@
+digraph G {
+    graph [bgcolor="#ffffff", fontname="DejaVu Sans", fontsize=18, fontcolor="#0f172a", labelloc=t, labeljust=l, pad=0.25, nodesep=0.38, ranksep=0.42, splines=polyline];
+    node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, fontcolor="#0f172a", color="#94a3b8", fillcolor="#f1f5f9", margin="0.19,0.12", penwidth=1.2];
+    edge [fontname="DejaVu Sans", fontsize=9, color="#64748b", fontcolor="#475569", arrowsize=0.7];
+label="GO  /  SOURCE DEPENDENCIES"; rankdir=TB;
+    boot [label="cmd / bootstrap\nComposition root / dependency assembly",fillcolor="#e2e8f0"];
+    transport [label="Transport\nHTTP / gRPC / CLI",fillcolor="#e0e7ff",color="#818cf8"];
+    infra [label="Infrastructure\npgx / sqlc · Redis · SDK",fillcolor="#fef3c7",color="#d97706"];
+    app [label="Application\nUse cases · transaction intent\nconsumer-owned interfaces",fillcolor="#dbeafe",color="#3b82f6"];
+    domain [label="Domain\nstructs · functions · invariants",fillcolor="#ccfbf1",color="#0d9488"];
+    external [label="External systems\nPostgreSQL / Redis / provider APIs",shape=box,style="rounded,dashed,filled",fillcolor="#f8fafc"];
+    {rank=same;transport;infra;}
+    boot -> transport [label="wires"];
+    boot -> infra [label="wires"];
+    boot -> app [style=dashed,label="constructs"];
+    transport -> app [label="imports"];
+    infra -> app [label="implements ports"];
+    app -> domain [label="imports"];
+    infra -> external [label="I/O"];
+    note [shape=note,label="Core never imports outer adapters.\nRuntime calls through injected ports.",fillcolor="#f8fafc",fontsize=10];
+    domain -> note [style=dotted,arrowhead=none];
+    }

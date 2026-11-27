@@ -1,0 +1,18 @@
+digraph G {
+    graph [bgcolor="#ffffff", fontname="DejaVu Sans", fontsize=18, fontcolor="#0f172a", labelloc=t, labeljust=l, pad=0.25, nodesep=0.38, ranksep=0.42, splines=polyline];
+    node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, fontcolor="#0f172a", color="#94a3b8", fillcolor="#f1f5f9", margin="0.19,0.12", penwidth=1.2];
+    edge [fontname="DejaVu Sans", fontsize=9, color="#64748b", fontcolor="#475569", arrowsize=0.7];
+label="GO  /  CONCURRENCY AND TRANSACTION OWNERSHIP"; rankdir=TB;
+    supervisor [label="Request / durable execution supervisor\nContext + errgroup / worker pool",fillcolor="#dbeafe",color="#3b82f6"];
+    queue [label="Bounded admission / queue\nDeadline · backpressure · cancellation",fillcolor="#e0e7ff",color="#818cf8"];
+    w1 [label="goroutine A\nown transaction / connection",fillcolor="#ccfbf1",color="#0d9488"];
+    w2 [label="goroutine B\nown transaction / connection",fillcolor="#ccfbf1",color="#0d9488"];
+    w3 [label="goroutine C\nown transaction / connection",fillcolor="#ccfbf1",color="#0d9488"];
+    database [label="Database\nAtomic update / CAS / constraints\nCommit or rollback per unit of work",fillcolor="#fef3c7",color="#d97706"];
+    join [label="Join all owned work\nReport failures · cleanup · graceful shutdown",fillcolor="#f1f5f9"];
+    supervisor->queue; queue->w1; queue->w2; queue->w3;
+    {rank=same;w1;w2;w3;}
+    w1->database; w2->database; w3->database;
+    database->join [style=invis];
+    w1->join [style=dashed]; w2->join [style=dashed]; w3->join [style=dashed];
+    }

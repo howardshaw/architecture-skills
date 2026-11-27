@@ -1,0 +1,14 @@
+digraph G {
+  graph [rankdir=TB, bgcolor="white", fontname="Helvetica", fontsize=19, labelloc=t, label="Error translation and safe protocol response", pad=0.25, nodesep=0.35, ranksep=0.45];
+  node [shape=box, style="rounded,filled", color="#64748B", fontname="Helvetica", fontsize=12, margin="0.15,0.09", fontcolor="#172B4D"];
+  edge [color="#64748B", fontname="Helvetica", fontsize=10, arrowsize=0.7];
+  driver [label="Technical failure\nSQLx / IO / JoinError", fillcolor="#FEF3C7"];
+  app [label="Stable core error\nResult<T, E> / source", fillcolor="#DBEAFE"];
+  mapper [label="Inbound mapper\nAllowlisted status and code", fillcolor="#D1FAE5"];
+  client [label="Client / worker\nSafe message or retry decision", fillcolor="#E3EAF3"];
+  log [label="Private redacted diagnostics\nCorrelation ID + source", fillcolor="#F1F5F9"];
+  driver -> app [label="translate"];
+  app -> mapper [label="propagate"];
+  mapper -> client [label="respond"];
+  mapper -> log [label="log once"];
+}

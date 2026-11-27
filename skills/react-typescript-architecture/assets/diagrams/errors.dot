@@ -1,0 +1,16 @@
+digraph G {
+  graph [rankdir=TB, bgcolor="white", fontname="Helvetica", fontsize=19, labelloc=t, label="React | Failure ownership and recovery", pad=0.25, nodesep=0.35, ranksep=0.45];
+  node [shape=box, style="rounded,filled", color="#64748B", fontname="Helvetica", fontsize=12, margin="0.15,0.09", fontcolor="#172B4D"];
+  edge [color="#64748B", fontname="Helvetica", fontsize=10, arrowsize=0.7];
+  api [label="HTTP / invalid response / network", fillcolor="#FEF3C7"];
+  norm [label="API error normalization\nTyped failure + safe metadata", fillcolor="#DBEAFE"];
+  state [label="Query / mutation state\nLoading, error, retry", fillcolor="#D1FAE5"];
+  ui [label="Accessible UI\nInline message / recovery", fillcolor="#E3EAF3"];
+  render [label="Unexpected render failure", fillcolor="#FEF3C7"];
+  boundary [label="Route / feature Error Boundary", fillcolor="#EDE9FE"];
+  api -> norm;
+  norm -> state;
+  state -> ui;
+  render -> boundary;
+  boundary -> ui [label="fallback"];
+}

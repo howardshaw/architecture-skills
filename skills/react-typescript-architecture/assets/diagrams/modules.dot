@@ -1,0 +1,16 @@
+digraph G {
+  graph [rankdir=TB, bgcolor="white", fontname="Helvetica", fontsize=19, labelloc=t, label="React | Feature composition and ownership", pad=0.25, nodesep=0.35, ranksep=0.45];
+  node [shape=box, style="rounded,filled", color="#64748B", fontname="Helvetica", fontsize=12, margin="0.15,0.09", fontcolor="#172B4D"];
+  edge [color="#64748B", fontname="Helvetica", fontsize=10, arrowsize=0.7];
+  route [label="Route / layout\nComposes features", fillcolor="#E3EAF3"];
+  profiles [label="Profiles\nUI / model / queries", fillcolor="#DBEAFE"];
+  session [label="Session console\nUI / stream / model", fillcolor="#D1FAE5"];
+  trace [label="Trace explorer\nUI / filters / query", fillcolor="#FEF3C7"];
+  shared [label="Shared design system & client\nNo product feature dependencies", fillcolor="#EDE9FE"];
+  route -> profiles;
+  route -> session;
+  route -> trace;
+  profiles -> shared;
+  session -> shared;
+  trace -> shared;
+}

@@ -1,0 +1,16 @@
+digraph G {
+  graph [rankdir=TB, bgcolor="white", fontname="Helvetica", fontsize=19, labelloc=t, label="TypeScript | Feature-first boundaries", pad=0.25, nodesep=0.35, ranksep=0.45];
+  node [shape=box, style="rounded,filled", color="#64748B", fontname="Helvetica", fontsize=12, margin="0.15,0.09", fontcolor="#172B4D"];
+  edge [color="#64748B", fontname="Helvetica", fontsize=10, arrowsize=0.7];
+  boot [label="Composition root", fillcolor="#E3EAF3"];
+  a [label="Agent feature\nPublic application API\nDomain + private adapters", fillcolor="#DBEAFE"];
+  b [label="Session feature\nPublic application API\nDomain + private adapters", fillcolor="#D1FAE5"];
+  c [label="Run feature\nPublic application API\nDomain + private adapters", fillcolor="#FEF3C7"];
+  shared [label="Small shared kernel\nStable types / cross-cutting contracts", fillcolor="#EDE9FE"];
+  boot -> a;
+  boot -> b;
+  boot -> c;
+  a -> shared;
+  b -> shared;
+  c -> shared;
+}

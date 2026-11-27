@@ -1,0 +1,18 @@
+digraph G {
+    graph [bgcolor="#ffffff", fontname="DejaVu Sans", fontsize=18, fontcolor="#0f172a", labelloc=t, labeljust=l, pad=0.25, nodesep=0.38, ranksep=0.42, splines=polyline];
+    node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, fontcolor="#0f172a", color="#94a3b8", fillcolor="#f1f5f9", margin="0.19,0.12", penwidth=1.2];
+    edge [fontname="DejaVu Sans", fontsize=9, color="#64748b", fontcolor="#475569", arrowsize=0.7];
+label="PYTHON  /  FEATURE-FIRST MODULES"; rankdir=TB;
+    boot [label="bootstrap / lifespan  •  dependency wiring",fillcolor="#e2e8f0"];
+    subgraph cluster_agent {label="AGENT"; color="#93c5fd"; style="rounded"; fontname="DejaVu Sans"; a_t [label="Presentation",fillcolor="#e0e7ff"]; a_a [label="Application",fillcolor="#dbeafe"]; a_d [label="Domain",fillcolor="#ccfbf1"]; a_i [label="Infrastructure",fillcolor="#fef3c7"]; a_t->a_a; a_i->a_a; a_a->a_d;}
+    subgraph cluster_session {label="SESSION"; color="#5eead4"; style="rounded"; fontname="DejaVu Sans"; s_t [label="Presentation",fillcolor="#e0e7ff"]; s_a [label="Application",fillcolor="#dbeafe"]; s_d [label="Domain",fillcolor="#ccfbf1"]; s_i [label="Infrastructure",fillcolor="#fef3c7"]; s_t->s_a; s_i->s_a; s_a->s_d;}
+    subgraph cluster_run {label="RUN"; color="#fbbf24"; style="rounded"; fontname="DejaVu Sans"; r_t [label="Presentation",fillcolor="#e0e7ff"]; r_a [label="Application",fillcolor="#dbeafe"]; r_d [label="Domain",fillcolor="#ccfbf1"]; r_i [label="Infrastructure",fillcolor="#fef3c7"]; r_t->r_a; r_i->r_a; r_a->r_d;}
+    boot -> a_t; boot -> s_t; boot -> r_t;
+    {rank=same;a_t;a_i;s_t;s_i;r_t;r_i;}
+    {rank=same;a_a;s_a;r_a;}
+    {rank=same;a_d;s_d;r_d;}
+    a_a -> s_a [style=dashed,label="public API",constraint=false];
+    s_a -> r_a [style=dashed,label="public API",constraint=false];
+    shared [label="Small shared kernel  •  stable, neutral values",fillcolor="#f8fafc"];
+    a_d -> shared; s_d -> shared; r_d -> shared;
+    }

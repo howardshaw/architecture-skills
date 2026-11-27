@@ -1,0 +1,19 @@
+digraph G {
+    graph [bgcolor="#ffffff", fontname="DejaVu Sans", fontsize=18, fontcolor="#0f172a", labelloc=t, labeljust=l, pad=0.25, nodesep=0.38, ranksep=0.42, splines=polyline];
+    node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, fontcolor="#0f172a", color="#94a3b8", fillcolor="#f1f5f9", margin="0.19,0.12", penwidth=1.2];
+    edge [fontname="DejaVu Sans", fontsize=9, color="#64748b", fontcolor="#475569", arrowsize=0.7];
+label="GO  /  ERROR PROPAGATION"; rankdir=TB;
+    raw [label="Infrastructure failure\npgx / SQLSTATE / network error",fillcolor="#fef3c7",color="#d97706"];
+    dom [label="Domain invariant failure\nInvalid transition / invalid profile",fillcolor="#ccfbf1",color="#0d9488"];
+    port [label="Adapter / application contract\nerrors.Is / errors.As · stable error\nClassify only known failures",fillcolor="#dbeafe",color="#3b82f6"];
+    boundary [label="Transport error mapper\nStable code · safe message · correlation ID",fillcolor="#e0e7ff",color="#818cf8"];
+    response [label="Public outcome\n409 Conflict · AGENT_ALREADY_EXISTS\nUnknown failures → safe 500",fillcolor="#f1f5f9"];
+    diagnostics [label="Restricted diagnostics\nRedacted cause · trace / request ID\nLog once at ownership boundary",fillcolor="#f8fafc",style="rounded,dashed,filled"];
+    {rank=same;raw;dom;}
+    raw->port [label="translate"];
+    dom->port [label="classify / propagate"];
+    port->boundary [label="stable failure"];
+    boundary->response [label="map protocol"];
+    boundary->diagnostics [style=dashed,label="record safely"];
+    {rank=same;response;diagnostics;}
+    }
